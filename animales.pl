@@ -1,15 +1,15 @@
 % Hechos
-masgrande(ballena, elefante).
-masgrande(elefante, leon).
-masgrande(leon, oveja).
+masgrande(ballena, leon).
+masgrande(leon, cuervo).
+masgrande(cuervo, luciernaga).
 
-% Reglas 
+% Regla
+
 % Caso base
-muchomasgrande(A, B) :-
+mucho_mas_grande(A, B) :- 
     masgrande(A, B).
 
 % Caso recursivo
-muchomasgrande(A, C) :-
-    masgrande(A, B),
-    muchomasgrande(B, C).
-    
+mucho_mas_grande(A, B) :- 
+    masgrande(A, C),
+    mucho_mas_grande(C, B).

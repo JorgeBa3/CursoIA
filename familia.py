@@ -11,10 +11,14 @@ prolog.assertz("padre(maria, luis)")
 prolog.assertz("padre(enrique, ricardo)")
 prolog.assertz("padre(maria, ricardo)")
 
-# Regla: una regla con ":-" y comas va ENTRE PARÉNTESIS.
-# Sin ellos, Python manda assertz(hermano(X,Y) :- a, b) y Prolog lo lee como
-# assertz con 2 argumentos (assertz/2), que no existe -> error.
-# X \= Y evita que alguien sea "hermano de sí mismo".
+# Regla: una regla con ":-" y comas va ENTRE 
+# PARÉNTESIS.
+# Sin ellos, Python manda 
+# assertz(hermano(X,Y) :- a, b) y Prolog lo lee como
+# assertz con 2 argumentos (assertz/2), 
+# que no existe -> error.
+# X \= Y evita que alguien sea
+# "hermano de sí mismo".
 prolog.assertz("(hermano(X, Y) :- padre(Z, X), padre(Z, Y), X \\= Y)")
 
 # Consulta de sí/no: devuelve una lista de soluciones; si no está vacía, es verdadero
@@ -26,5 +30,6 @@ for sol in prolog.query("hermano(luis, Y)"):
     print("luis es hermano de", sol["Y"])
 
 # Alternativa: cargar las reglas del archivo .pl en vez de escribirlas aquí
-# prolog.consult("familia.pl")
-# print(list(prolog.query("abuelo(X, ana)")))
+prolog.consult("familia.pl")
+print(list(prolog.query("abuelo(X, ana)")))
+print(list(prolog.query("ancestro(X, luisa)")))

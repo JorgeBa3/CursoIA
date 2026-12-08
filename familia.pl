@@ -1,9 +1,9 @@
 % hechos
-padre(enrique, luis).
-padre(maria, luis).
+% padre(enrique, luis).
+% padre(maria, luis).
 
-padre(enrique, ricardo).
-padre(maria, ricardo).
+% padre(enrique, ricardo).
+% padre(maria, ricardo).
 
 padre(mario, gabriela).
 padre(mario, victoria).
@@ -22,12 +22,22 @@ padre(gabriela, rose).
 padre(lisa, ana).
 
 
+padre(francisco, mateo).
+padre(rose, mateo).
+padre(mateo, luisa).
 
 % regla 
 
-hermano(X, Y) :-    
-    padre(Z, X),
-    padre(Z, Y).
+ancestro(A, B) :- 
+    padre(A, B).
+
+ancestro(A, B) :- 
+    padre(A, C),
+    ancestro(C, B).
+
+% hermano(X, Y) :-    
+%    padre(Z, X),
+%    padre(Z, Y).
 
 abuelo(X, Z) :-
     padre(Y, Z) ,
