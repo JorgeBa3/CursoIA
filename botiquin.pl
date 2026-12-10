@@ -28,6 +28,7 @@ tratamiento(omeprazol,   acidez).
 interaccion(warfarina, aspirina).
 interaccion(warfarina, ibuprofeno).
 interaccion(aspirina,  ibuprofeno).
+interaccion(diazepam,   alcohol).
 
 % ---------- REGLAS ----------
 % 1. La interacción vale en los dos sentidos.
