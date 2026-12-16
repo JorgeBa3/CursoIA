@@ -1,0 +1,43 @@
+# Levanta la base de la farmacia (PostgreSQL) y el servidor MCP.
+#   docker compose up -d --build
+# La primera vez la base carga bd/01_esquema.sql, bd/02_datos_ejemplo.sql y bd/03_roles.sql.
+# Para empezar de cero:  docker compose down -v
+services:
+  bd:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: farmacia
+    ports:
+      - "5433:5432"   # 5433 para no chocar con un PostgreSQL instalado en su computadora
+    volumes:
+      - ./bd:/docker-entrypoint-initdb.d:ro
+      - datos_farmacia:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=cambiar_gerente psql -h 127.0.0.1 -U robotin_gerente -d farmacia -c 'select 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+  mcp:
+    build: .
+    restart: on-failure
+    depends_on:
+      bd:
+        condition: service_healthy
+    environment:
+      PUERTO: "8004"
+      BD_HOST: bd
+      BD_PUERTO: "5432"
+      BD_NOMBRE: farmacia
+      BD_CLAVE_CLIENTE: cambiar_cliente
+      BD_CLAVE_FARMACEUTICO: cambiar_farmaceutico
+      BD_CLAVE_GERENTE: cambiar_gerente
+      JWT_SECRETO: secreto-de-clase-solo-para-pruebas-1234567890
+    ports:
+      - "8004:8004"
+
+volumes:
+  datos_farmacia:
